@@ -1,7 +1,7 @@
 import { handleMeals } from '../../server/meals.js';
 
 export async function onRequest({ request, env, waitUntil }) {
-  const options = { apiKey: env.NEIS_API_KEY };
+  const options = { apiKey: env.NEIS_API_KEY, allowSamples: true };
   const url = new URL(request.url);
   const week = url.searchParams.get('week');
   const cache = globalThis.caches?.default;
