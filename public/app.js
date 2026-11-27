@@ -2,9 +2,10 @@ import { addDays, dateKey, getSchoolDate, getUpcomingWeekdays, getWeekStart, get
 
 const weekdayFormatter = new Intl.DateTimeFormat('ko-KR', { timeZone: 'UTC', weekday: 'short' });
 const MINUTE = 60_000;
+const NOTICE_KEY = 'bigbae-meal-notice';
 
 const mealPlan = document.querySelector('#meal-plan');
-const dateRange = document.querySelector('#date-range');
+const dateRanges = document.querySelectorAll('[data-date-range]');
 const todayDate = document.querySelector('#today-date');
 const todayCalories = document.querySelector('#today-calories');
 const todayContent = document.querySelector('#today-content');
@@ -16,6 +17,8 @@ const previousWeek = document.querySelector('#previous-week');
 const nextWeek = document.querySelector('#next-week');
 const printButton = document.querySelector('#print');
 const announcement = document.querySelector('#announcement');
+const notice = document.querySelector('#notice');
+const noticeClose = document.querySelector('#notice-close');
 const pending = new Map();
 
 let schoolDate;
@@ -74,12 +77,18 @@ function renderMenu(container, lunch, message) {
 function renderWeek(days, lunches, message) {
   mealPlan.replaceChildren(...days.map(date => {
     const column = document.createElement('article');
-    column.className = 'day-column';
+    column.className = isoDate(date) === isoDate(schoolDate) ? 'day-column is-today' : 'day-column';
     const heading = document.createElement('h3');
     heading.className = 'date-heading';
     const time = document.createElement('time');
     renderDate(time, date);
     heading.append(time);
+    if (column.classList.contains('is-today')) {
+      const badge = document.createElement('span');
+      badge.className = 'today-badge';
+      badge.textContent = '오늘';
+      heading.append(badge);
+    }
 
     const content = document.createElement('div');
     content.className = 'day-content';
@@ -107,7 +116,8 @@ async function loadWeek(monday) {
   selectedWeek = monday;
   const request = ++weekRequest;
   const days = getWeekdays(monday);
-  dateRange.textContent = `${formatDate(monday)} ~ ${formatDate(days.at(-1))}`;
+  const range = `${formatDate(monday)} ~ ${formatDate(days.at(-1))}`;
+  dateRanges.forEach(element => { element.textContent = range; });
   document.title = `급식 식단표 ${isoDate(monday)} · 선린인터넷고등학교`;
   loadError.hidden = true;
   printButton.disabled = true;
@@ -120,7 +130,7 @@ async function loadWeek(monday) {
 
     renderWeek(days, lunches, '식단 없음');
     printButton.disabled = false;
-    announcement.textContent = `${dateRange.textContent} 식단표를 불러왔어요.`;
+    announcement.textContent = `${range} 식단표를 불러왔어요.`;
   } catch {
     if (request !== weekRequest) return;
 
@@ -186,7 +196,7 @@ function updateClock() {
     const followDefaultWeek = !selectedWeek || selectedWeek.getTime() === getDefaultWeek(schoolDate).getTime();
     schoolDate = date;
     loadToday(date);
-    if (followDefaultWeek) loadWeek(getDefaultWeek(date));
+    loadWeek(followDefaultWeek ? getDefaultWeek(date) : selectedWeek);
   }
   renderCountdown(now);
 }
@@ -204,6 +214,16 @@ printButton.addEventListener('click', () => window.print());
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) updateClock();
 });
+function showNotice() {
+  try {
+    if (localStorage.getItem(NOTICE_KEY)) return;
+    localStorage.setItem(NOTICE_KEY, '1');
+  } catch {}
+  if (typeof notice.showModal === 'function') notice.showModal();
+}
+
+noticeClose.addEventListener('click', () => notice.close());
+showNotice();
 tick();
 previousWeek.disabled = false;
 nextWeek.disabled = false;

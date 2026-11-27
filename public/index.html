@@ -3,88 +3,101 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#f2f4f6">
     <meta name="description" content="선린인터넷고등학교의 오늘 급식과 월요일부터 금요일까지의 주간 식단표를 확인하세요.">
     <title>선린 급식</title>
     <link rel="stylesheet" href="./styles.css">
     <script type="module" src="./app.js"></script>
   </head>
   <body>
-    <main class="sheet">
-      <section id="today" class="today" aria-labelledby="today-heading" tabindex="-1">
-        <header class="today-header">
-          <div class="today-title">
-            <h1 id="today-heading">오늘 급식</h1>
-            <span id="lunch-countdown" class="lunch-countdown" hidden></span>
-          </div>
-          <a href="#schedule-title">5일 식단표</a>
-        </header>
-        <div class="today-card">
-          <div class="date-heading today-date-heading">
-            <time id="today-date"></time>
-            <span id="today-calories" hidden></span>
-          </div>
+    <dialog id="notice" class="notice" aria-labelledby="notice-text">
+      <p id="notice-text">급식을 보는데 앱을 열거나 구글에 검색해서 접속해야 하나요?<br>이 웹사이트도 접속하지 마세요.<br>당신은 환경파괴범입니다.<br><strong>프린트해서 보세요.</strong></p>
+      <button id="notice-close" type="button">확인</button>
+    </dialog>
+
+    <div class="page">
+      <header class="hero">
+        <h1>선린 급식</h1>
+      </header>
+
+      <main>
+        <section id="today" class="card today" aria-labelledby="today-heading" tabindex="-1">
+          <header class="today-header">
+            <div class="today-title">
+              <h2 id="today-heading">오늘 급식</h2>
+              <span id="lunch-countdown" class="lunch-countdown" hidden></span>
+            </div>
+            <div class="today-meta">
+              <time id="today-date"></time>
+              <span id="today-calories" hidden></span>
+            </div>
+          </header>
           <div id="today-content" class="day-content"></div>
-        </div>
-        <button id="retry-today" class="retry-today" type="button" hidden>다시 시도</button>
-        <noscript><p>급식을 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
-      </section>
+          <button id="retry-today" class="retry-today" type="button" hidden>다시 시도</button>
+          <noscript><p>급식을 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
+          <a class="week-link" href="#week-title">주간 식단표 보기 ↓</a>
+        </section>
 
-      <section class="weekly" aria-labelledby="schedule-title">
-        <header class="masthead">
-          <div class="school">
-            <p>선린인터넷고등학교</p>
-            <a href="#today">오늘 급식</a>
+        <section class="weekly" aria-labelledby="week-title">
+          <header class="masthead">
+            <p class="school-name">선린인터넷고등학교</p>
+            <p class="print-title">급식 식단표</p>
+            <p class="date-range" data-date-range></p>
+          </header>
+
+          <div class="week-bar">
+            <div class="week-heading">
+              <h2 id="week-title" tabindex="-1">
+                주간 식단표
+              </h2>
+              <p class="week-range" data-date-range></p>
+            </div>
+            <nav class="sheet-actions" aria-label="식단표 조작">
+              <div class="week-controls">
+                <button id="previous-week" type="button" disabled>이전 주</button>
+                <button id="next-week" type="button" disabled>다음 주</button>
+              </div>
+              <button id="print" type="button" disabled>인쇄 / PDF 저장</button>
+            </nav>
           </div>
-          <h2 id="schedule-title" tabindex="-1">급식 식단표</h2>
-          <p id="date-range" class="date-range"></p>
-        </header>
 
-        <div id="load-error" class="load-error" hidden>
-          <p>급식을 불러오지 못했어요.</p>
-          <button id="retry" type="button">다시 시도</button>
-        </div>
-        <div id="meal-plan" class="meal-plan" hidden></div>
-
-        <aside class="allergy-key" aria-labelledby="allergy-key-title">
-          <strong id="allergy-key-title">알레르기 표시</strong>
-          <ul role="list">
-            <li>1 난류</li>
-            <li>2 우유</li>
-            <li>3 메밀</li>
-            <li>4 땅콩</li>
-            <li>5 대두</li>
-            <li>6 밀</li>
-            <li>7 고등어</li>
-            <li>8 게</li>
-            <li>9 새우</li>
-            <li>10 돼지고기</li>
-            <li>11 복숭아</li>
-            <li>12 토마토</li>
-            <li>13 아황산류</li>
-            <li>14 호두</li>
-            <li>15 닭고기</li>
-            <li>16 쇠고기</li>
-            <li>17 오징어</li>
-            <li>18 조개류</li>
-            <li>19 잣</li>
-          </ul>
-        </aside>
-
-        <nav class="sheet-actions" aria-label="식단표 조작">
-          <div class="week-controls">
-            <button id="previous-week" type="button" disabled>이전 주</button>
-            <button id="next-week" type="button" disabled>다음 주</button>
+          <div id="load-error" class="load-error" hidden>
+            <p>급식을 불러오지 못했어요.</p>
+            <button id="retry" type="button">다시 시도</button>
           </div>
-          <button id="print" type="button" disabled>인쇄 / PDF 저장</button>
-        </nav>
-      </section>
+          <div id="meal-plan" class="meal-plan" hidden></div>
 
-      <p id="announcement" class="visually-hidden" role="status"></p>
-    </main>
+          <aside class="allergy-key" aria-labelledby="allergy-key-title">
+            <strong id="allergy-key-title">알레르기 표시</strong>
+            <ul role="list">
+              <li>1 난류</li>
+              <li>2 우유</li>
+              <li>3 메밀</li>
+              <li>4 땅콩</li>
+              <li>5 대두</li>
+              <li>6 밀</li>
+              <li>7 고등어</li>
+              <li>8 게</li>
+              <li>9 새우</li>
+              <li>10 돼지고기</li>
+              <li>11 복숭아</li>
+              <li>12 토마토</li>
+              <li>13 아황산류</li>
+              <li>14 호두</li>
+              <li>15 닭고기</li>
+              <li>16 쇠고기</li>
+              <li>17 오징어</li>
+              <li>18 조개류</li>
+              <li>19 잣</li>
+            </ul>
+          </aside>
+        </section>
+        <p id="announcement" class="visually-hidden" role="status"></p>
+      </main>
 
-    <footer class="sheet site-footer">
-      <a href="https://open.neis.go.kr/">급식 데이터 제공 · 나이스</a>
-    </footer>
+      <footer class="site-footer">
+        <a href="https://open.neis.go.kr/">급식 데이터 제공 · 나이스</a>
+      </footer>
+    </div>
   </body>
 </html>
