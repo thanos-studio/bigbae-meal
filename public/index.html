@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="선린인터넷고등학교의 오늘 급식과 월요일부터 금요일까지의 주간 식단표를 확인하세요.">
+    <title>선린 급식</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main class="sheet">
+      <section id="today" class="today" aria-labelledby="today-heading" tabindex="-1">
+        <header class="today-header">
+          <div class="today-title">
+            <h1 id="today-heading">오늘 급식</h1>
+            <span id="lunch-countdown" class="lunch-countdown" hidden></span>
+          </div>
+          <a href="#schedule-title">5일 식단표</a>
+        </header>
+        <div class="today-card">
+          <div class="date-heading today-date-heading">
+            <time id="today-date"></time>
+            <span id="today-calories" hidden></span>
+          </div>
+          <div id="today-content" class="day-content"></div>
+        </div>
+        <button id="retry-today" class="retry-today" type="button" hidden>다시 시도</button>
+        <noscript><p>급식을 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
+      </section>
+
+      <section class="weekly" aria-labelledby="schedule-title">
+        <header class="masthead">
+          <div class="school">
+            <p>선린인터넷고등학교</p>
+            <a href="#today">오늘 급식</a>
+          </div>
+          <h2 id="schedule-title" tabindex="-1">급식 식단표</h2>
+          <p id="date-range" class="date-range"></p>
+        </header>
+
+        <div id="load-error" class="load-error" hidden>
+          <p>급식을 불러오지 못했어요.</p>
+          <button id="retry" type="button">다시 시도</button>
+        </div>
+        <div id="meal-plan" class="meal-plan" hidden></div>
+
+        <aside class="allergy-key" aria-labelledby="allergy-key-title">
+          <strong id="allergy-key-title">알레르기 표시</strong>
+          <ul role="list">
+            <li>1 난류</li>
+            <li>2 우유</li>
+            <li>3 메밀</li>
+            <li>4 땅콩</li>
+            <li>5 대두</li>
+            <li>6 밀</li>
+            <li>7 고등어</li>
+            <li>8 게</li>
+            <li>9 새우</li>
+            <li>10 돼지고기</li>
+            <li>11 복숭아</li>
+            <li>12 토마토</li>
+            <li>13 아황산류</li>
+            <li>14 호두</li>
+            <li>15 닭고기</li>
+            <li>16 쇠고기</li>
+            <li>17 오징어</li>
+            <li>18 조개류</li>
+            <li>19 잣</li>
+          </ul>
+        </aside>
+
+        <nav class="sheet-actions" aria-label="식단표 조작">
+          <div class="week-controls">
+            <button id="previous-week" type="button" disabled>이전 주</button>
+            <button id="next-week" type="button" disabled>다음 주</button>
+          </div>
+          <button id="print" type="button" disabled>인쇄 / PDF 저장</button>
+        </nav>
+      </section>
+
+      <p id="announcement" class="visually-hidden" role="status"></p>
+    </main>
+
+    <footer class="sheet site-footer">
+      <a href="https://open.neis.go.kr/">급식 데이터 제공 · 나이스</a>
+    </footer>
+  </body>
+</html>
